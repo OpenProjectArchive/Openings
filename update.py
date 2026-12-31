@@ -329,9 +329,12 @@ def main():
     st['first']={r['u']:r['f'] for r in R}
     R.sort(key=lambda r:(r['d'] or r['f'],r['u']),reverse=True)
     miss=[n for n in fail if n not in A]
-    for p,s in(('site/jobs.json','[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in R)+'\n]'),('site/meta.json',json.dumps({'date':str(td),'stale':stale,'missing':miss},ensure_ascii=False)),('state.json',json.dumps(st,ensure_ascii=False))):
+    # 지난 갱신과 비교해 열린 수와 닫힌 수. 이번에 처음 넣은 회사와 못 읽은 회사는 세지 않는다
+    now={r['u'] for r in R}; was={r['u'] for r in old}; same=lambda r: r['c'] in by and r['c'] not in fail and r['c']!='Meta'
+    opened=sum(r['u'] not in was and same(r) for r in R); closed=sum(r['u'] not in now and same(r) for r in old)
+    for p,s in(('site/jobs.json','[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in R)+'\n]'),('site/meta.json',json.dumps({'date':str(td),'opened':opened,'closed':closed,'stale':stale,'missing':miss},ensure_ascii=False)),('state.json',json.dumps(st,ensure_ascii=False))):
         open(p+'.tmp','w',encoding='utf8').write(s); os.replace(p+'.tmp',p)
     new=[r for r in R if r['f']==str(td)]; cc=collections.Counter
     print('counts',dict(cc(r['c'] for r in R)))
-    print(json.dumps({'date':str(td),'rows':len(R),'companies':len(A),'new':len(new),'new_interns':[f"{r['c']}: {r['t']} {r['u']}" for r in new if r['y']!='full' and not r['v'] in('no','us')][:15],'failed':fail,'stale':stale,'missing':miss},ensure_ascii=False))
+    print(json.dumps({'date':str(td),'rows':len(R),'companies':len(A),'opened':opened,'closed':closed,'new':len(new),'new_interns':[f"{r['c']}: {r['t']} {r['u']}" for r in new if r['y']!='full' and not r['v'] in('no','us')][:15],'failed':fail,'stale':stale,'missing':miss},ensure_ascii=False))
 if __name__=='__main__': main()
