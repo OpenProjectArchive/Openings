@@ -1,0 +1,5 @@
+__pycache__/
+*.tmp
+state.json
+meta_found.json
+meta_found.done.json
