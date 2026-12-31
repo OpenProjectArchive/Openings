@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Openings</title>
+<meta name="claude:search" content="Job board for internships, fellowships and full-time tech and research roles at companies in the United States, Europe, South Korea and East Asia. Pick interests and a region, and companies appear as light circles sized by openings, each with a thin coloured ring showing its mix of roles; click one to filter. Has a job detail panel, a personal application board, and a deadline countdown for university research programs. White page with transit-map colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0d10,#f2f4f7);--mut:light-dark(#5b626c,#a3abb7);--line:light-dark(#e3e6ea,#262c35);--soft:light-dark(#f3f5f7,#181d25);--card:light-dark(#fff,#151a21);--red:light-dark(#d81f17,#ff6a62);
+--research:#0a5cff;--ml:#e6261f;--data:#00a0a8;--swe:#4a5568;--robot:#ff7a00;--quant:#00a05a;--security:#8a5a2b;--product:#e0408a;--design:#ffb400;--biz:#8d96a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;overflow-x:clip;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.w{max-width:1280px;margin:auto;padding-inline:max(3.5vw,16px)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:0}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:0 0 8px}h3{margin:0;font-size:18px;line-height:1.35}
+p{margin:0 0 12px;max-width:66ch}.mut{color:var(--mut);font-size:14px}a{color:inherit}[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px}
+button{cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-block:26px 18px}
+nav{display:flex;padding:4px;background:var(--soft);border-radius:16px}nav button{border:0;background:none;font-weight:700;color:var(--mut)}nav [aria-current=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
+.hero{display:grid;grid-template-columns:minmax(300px,5fr) 8fr;gap:28px;align-items:stretch}
+.lab{font-weight:700;margin:0 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:99px}.chip i{width:11px;height:11px;border-radius:50%;background:var(--c)}.chip small{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--c,var(--ink))}.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:var(--t,var(--bg))}.chip[aria-pressed=true] small{color:inherit}.chip[aria-pressed=true] i{background:currentColor}
+.big{display:flex;align-items:baseline;gap:12px;margin-top:26px;flex-wrap:wrap}.big b{font-size:clamp(56px,7vw,92px);line-height:.95;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#pick{position:relative;background:var(--soft);border-radius:28px;min-height:480px;overflow:hidden}#pick svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pick .co{cursor:pointer;outline:none;transition:opacity .25s}#pick circle{fill:var(--card);transition:r .5s cubic-bezier(.2,.8,.2,1),fill .25s}#pick .co:hover circle,#pick .co:focus-visible circle{fill:color-mix(in srgb,var(--c) 14%,var(--card))}#pick .co:focus-visible circle{stroke:var(--ink);stroke-width:2;paint-order:stroke}#pick .co[aria-pressed=true] circle{fill:var(--ink)}#pick .co[aria-pressed=true] text{fill:var(--bg)}#pick .off{opacity:.35}#pick text{text-anchor:middle;pointer-events:none;fill:var(--ink)}#pick .b{font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}#pick .a{font-weight:500}
+.hint{position:absolute;left:18px;bottom:12px;margin:0;pointer-events:none}#clr{position:absolute;right:14px;top:14px;font-weight:700}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:26px}.bar .w{display:flex;gap:8px;padding-block:12px;overflow-x:auto;scrollbar-width:none}
+.bar input{flex:1 1 240px;min-width:190px;font-size:16px}.bar select{flex:none;font-size:16px}.tog{flex:none;font-weight:600;color:var(--mut)}.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.job{display:grid;grid-template-columns:12px 150px 1fr auto 44px;gap:4px 16px;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}.job:hover{background:var(--soft)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c)}.job .co{font-weight:800}.job button.t{all:unset;cursor:pointer;font-weight:600;line-height:1.4}.job button.t:focus-visible{outline:3px solid #0a5cff;border-radius:4px}
+.job .r{text-align:right;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}.new{color:var(--red);font-weight:700}
+.star{border:0;background:none;padding:0;width:44px}.star svg{width:23px;height:23px;display:block;margin:auto;fill:none;stroke:var(--mut);stroke-width:1.8;transition:.2s}.star[aria-pressed=true] svg{fill:var(--design);stroke:var(--design);transform:scale(1.12)}
+.more{display:block;margin:22px auto 70px;font-weight:700;padding-inline:28px;border-radius:99px}.note{margin:18px 0 6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);margin:0 6px 6px 0}.tag.no{background:var(--red);color:light-dark(#fff,#0b0d10)}
+dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100vw);max-width:none;border:0;background:var(--card);color:var(--ink);padding:0;box-shadow:-20px 0 60px #0004}dialog::backdrop{background:#0007}
+dialog[open]{animation:in .28s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateX(60px);opacity:0}}
+.dh{background:var(--c);color:var(--t);padding:18px 24px 26px}.dh button{background:none;border-color:currentColor;border-radius:99px;margin-bottom:26px}.dh h2{font-size:26px;margin:4px 0 0}.db{padding:22px 24px 40px}
+.go{display:block;text-align:center;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:14px;padding:14px;margin:18px 0 8px}.db .sv{width:100%;font-weight:700}
+.stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}.stg button{padding:6px 2px;font-size:14px;font-weight:600}.stg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sim button{display:block;width:100%;text-align:left;margin-top:8px;font-size:15px;font-weight:600}.box{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:14px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 60px}.col{background:var(--soft);border-radius:20px;padding:16px 12px;min-height:220px}.col h3{padding:0 6px 10px;display:flex;justify-content:space-between}
+.kc{display:block;width:100%;text-align:left;margin-top:8px;border-left:6px solid var(--c);font-size:15px;line-height:1.4}.kc b{display:block;font-size:13px;color:var(--mut)}
+#univ,#saved{padding-block:14px 60px}.who{margin:18px 0 26px}
+.year{background:var(--soft);border-radius:28px;padding:24px clamp(14px,3vw,32px);margin-bottom:34px}.m{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:8px 0;font-weight:600;font-size:15px}
+.mo{display:grid;grid-template-columns:repeat(12,1fr);gap:0;position:relative}.mo i{height:22px;font-style:normal;font-size:13px;text-align:center;color:var(--mut)}.mo .on{background:var(--c)}.mo .s{border-radius:99px 0 0 99px}.mo .e{border-radius:0 99px 99px 0}.mo .s.e{border-radius:99px}.mo .now{background:var(--ink);color:var(--bg);border-radius:99px}
+.pg{display:grid;grid-template-columns:150px 1fr;gap:4px 28px;padding:20px 0;border-top:1px solid var(--line)}.pg strong{font-size:30px;line-height:1.05;letter-spacing:-.03em;font-weight:800}.pg strong small{display:block;font-size:14px;letter-spacing:0;font-weight:600;color:var(--mut);margin-top:6px}.pg p{margin:6px 0 0}.warn{color:var(--red);font-weight:700}
+.tip{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;background:#0a5cff;color:#fff;border-radius:28px;padding:clamp(22px,4vw,44px);margin-top:26px}.tip p{margin:0}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}#pick{min-height:400px}.board{grid-template-columns:1fr 1fr}.job{grid-template-columns:12px 1fr 44px;padding-inline:4px}.job .co,.job .m1,.job .r{grid-column:2;text-align:left}.job .dot{grid-row:1}.job .star{grid-column:3;grid-row:1/span 3}.tip{grid-template-columns:1fr}}
+@media(max-width:560px){.board,.pg,.m{grid-template-columns:minmax(0,1fr)}nav{width:100%}nav button{flex:1;padding:8px 4px}.col{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="w"><div><h1>Openings</h1><div class="mut" id="upd">Loading jobs</div></div>
+<nav aria-label="Views"><button data-v="jobs">Explore</button><button data-v="univ">University programs</button><button data-v="saved">My applications <span id="ns">0</span></button></nav></header>
+<main>
+<section id="jobs">
+<div class="w hero"><div>
+<p class="lab">What are you interested in?</p><div class="chips" id="cats"></div>
+<p class="lab" style="margin-top:24px">Region</p><div class="chips" id="regs"></div>
+<p class="lab" style="margin-top:24px">Job type</p><div class="chips" id="types"></div>
+<div class="big"><b id="n">0</b><span id="what"></span></div>
+</div><div id="pick"><svg role="group" aria-label="Openings by company"></svg><button id="clr" hidden></button><p class="hint mut">Ring colours show the mix of roles. Click a circle to see only that company</p></div></div>
+<div class="bar"><div class="w"><input id="q" type="search" aria-label="Search" placeholder="Search vision, robotics, PhD">
+<select id="co" aria-label="Company"><option value="">All companies</option></select>
+<select id="st" aria-label="Location"><option value="">Any location</option><option value="R">Remote</option><optgroup label="United States"><option value="CA">California</option><option value="NY">New York</option><option value="WA">Washington</option><option value="MA">Massachusetts</option><option value="TX">Texas</option></optgroup><optgroup label="Europe"><option value="GB">United Kingdom</option><option value="DE">Germany</option><option value="CH">Switzerland</option><option value="FR">France</option><option value="NL">Netherlands</option><option value="IE">Ireland</option><option value="SE">Sweden</option><option value="ES">Spain</option><option value="PL">Poland</option></optgroup><optgroup label="East Asia"><option value="KR">South Korea</option><option value="JP">Japan</option><option value="TW">Taiwan</option><option value="HK">Hong Kong</option><option value="CN">China</option></optgroup></select>
+<select id="so" aria-label="Sort"><option value="d">Newest first</option><option value="c">By company</option></select>
+<button class="tog" id="nw">New in 7 days</button><button class="tog" id="vx">Hide visa limits</button><button class="tog" id="sr">Include senior</button><button class="tog" id="reset">Reset</button></div></div>
+<div class="w"><p class="note mut" id="miss"></p><div id="out"></div><button class="more" id="more" hidden></button></div>
+</section>
+<section id="univ" class="w" hidden>
+<h2>Most programs open in autumn and close between November and February</h2>
+<p>Fixed application windows are mostly for summer programs for bachelor’s and master’s students. PhD visits are usually arranged directly with a professor, all year round.</p>
+<div class="chips who" id="who"></div><div class="year" id="year"></div><div id="progs"></div>
+<div class="tip"><h2>Email professors 6 to 9 months ahead</h2><div><p>One Stanford center says it can take up to six months from first contact to visa. For a summer visit, winter is the time to write.</p><p style="margin-top:12px">Keep it short: a specific topic linked to the lab’s papers, your results so far, your dates, and how you will be funded. Having your own funding improves your chances.</p></div></div>
+</section>
+<section id="saved" class="w" hidden><h2>My applications</h2><p id="sv" class="mut"></p><button id="copy">Copy list</button><div class="board" id="board"></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const K={research:'Research & applied science',ml:'Machine learning & AI',data:'Data',swe:'Software',robot:'Robotics & hardware',quant:'Quant',security:'Security',product:'Product',design:'Design & UX',biz:'Business & other'};
+const DK=['robot','design'],col=k=>`--c:var(--${k});--t:${DK.includes(k)?'#0b0d10':'#fff'}`;
+const Y={intern:'Internship',fellow:'Fellowship or residency',full:'Full-time'},VT={no:'No visa sponsorship',us:'Mentions US citizenship or clearance',yes:'Mentions visa sponsorship'},SG=['Interested','Applied','Interview','Result'];
+const RG={CA:/\bCA\b|California|San Francisco|Mountain View|Palo Alto|San Mateo|San Jose|Sunnyvale|Santa Clara|Los Angeles|Los Altos|Los Gatos|Foster City|Hawthorne|Cupertino|San Diego|Culver City/,NY:/\bNY\b|New York|\bNYC\b/,WA:/\bWA\b|Seattle|Bellevue|Redmond|Washington(?!,? D)/,MA:/\bMA\b|Boston|Massachusetts|Cambridge/,TX:/\bTX\b|Texas|Austin|Starbase/,R:/remote/i,GB:/United Kingdom|\bUK\b|^GB,|; GB,|England|London|Edinburgh|Bristol|Manchester|Oxford|Cambridge, U/,DE:/Germany|Berlin|Munich|München|Hamburg|Frankfurt|Stuttgart|Tübingen|Freiburg|(^|; )DE, /,CH:/Switzerland|Z[uü]rich|Geneva|Lausanne|Basel/,FR:/France|Paris|(^|; )FR, /,NL:/Netherlands|Amsterdam|Eindhoven|Rotterdam/,IE:/Ireland|Dublin/,SE:/Sweden|Stockholm|Gothenburg/,ES:/Spain|Madrid|Barcelona/,PL:/Poland|Warsaw|Krak|Wroc/,KR:/./,JP:/Japan|Tokyo|Osaka|Kyoto|Yokohama|Nagoya|Fukuoka|東京|大阪|京都|福岡|日本|\bJP\b|^Hybrid$/i,TW:/Taiwan|Taipei|Hsinchu|Taichung|Tainan|台北|新竹|\bTW\b/i,HK:/Hong ?Kong|香港|\bHK\b/i,CN:/China\b|Beijing|Shanghai|Shenzhen|Guangzhou|Hangzhou|Suzhou|Chengdu|Nanjing|Dalian|北京|上海|深圳|\bCN\b/i};
+const EAC=['JP','TW','HK','CN'],EUC=['GB','DE','CH','FR','NL','IE','SE','ES','PL'],RN={U:'United States',E:'Europe',K:'South Korea',A:'Other East Asia','?':'Location not listed'};
+const inR=(r,x)=>{const a=r.a||'U';return a.includes(x)};
+const F0={k:['research','ml'],g:[],y:[],co:'',st:'',so:'d',sr:false,nw:false,vx:true,q:''};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let F={...F0,...load('jobf',{})},star=load('jobs-star',[]),who=(w=>['all','b','m','p'].includes(w)?w:'all')(load('jobs-who','all')),J=[],D='',N=40,view='jobs',cur=[],shown=0,nodes=[],sim,last;
+const isS=u=>star.some(s=>s.u==u),fresh=r=>{const x=r.f>r.d?r.f:r.d;return !!x&&!!D&&(Date.parse(D)-Date.parse(x))/864e5<7};
+const pass=(r,skip,W)=>(skip=='k'||!F.k.length||F.k.includes(r.k))&&(skip=='y'||!F.y.length||F.y.includes(r.y))&&(skip=='co'||!F.co||r.c==F.co)&&(skip=='g'||!F.g.length||F.g.some(x=>inR(r,x)))&&(!F.st||(RG[F.st].test(r.l)&&(F.st=='R'||inR(r,EUC.includes(F.st)?'E':F.st=='KR'?'K':EAC.includes(F.st)?'A':'U'))))&&(F.sr||!r.s)&&(!F.nw||fresh(r))&&(!F.vx||(r.v!='no'&&r.v!='us'))&&W.every(w=>(r.c+' '+r.t+' '+r.l).toLowerCase().includes(w));
+const words=()=>F.q.toLowerCase().split(/\s+/).filter(Boolean);
+const chips=(id,M,f,W)=>{const n={};for(const r of J)if(pass(r,f,W)){if(f=='g'){for(const x in RN)if(inR(r,x))n[x]=(n[x]||0)+1}else n[r[f]]=(n[r[f]]||0)+1}
+ $(id).innerHTML=Object.entries(M).map(([a,b])=>`<button class="chip" id="c-${a}" style="${f=='k'?col(a):''}" data-f="${f}" data-a="${a}" aria-pressed="${F[f].includes(a)}">${f=='k'?'<i></i>':''}${b}<small>${(n[a]||0).toLocaleString()}</small></button>`).join('')};
+const SV='<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4 6.4 20.4l1.1-6.3L3 9.7l6.2-.9z"/></svg>';
+const row=r=>`<article class="job" data-u="${E(r.u)}" style="${col(r.k)}"><span class="dot"></span><div class="co">${E(r.c)}</div><div class="m1"><button class="t">${E(r.t)}</button><div class="mut">${E(r.l)}</div></div><div class="r">${fresh(r)?'<span class="new">New</span><br>':''}${Y[r.y]}${r.d?' · '+E(r.d.slice(2).replaceAll('-','.')):''}</div><button class="star" aria-pressed="${isS(r.u)}" aria-label="Save">${SV}</button></article>`;
+const count=to=>{const a=shown,t0=performance.now();shown=to;if(calm||document.hidden){$('n').textContent=to.toLocaleString();return}
+ const f=t=>{if(shown!=to)return;const p=Math.min(1,(t-t0)/450),e=1-(1-p)**3;$('n').textContent=Math.round(a+(to-a)*e).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{if(shown==to)$('n').textContent=to.toLocaleString()},600)};
+// 회사 원
+const svg=d3.select('#pick svg'),box=$('pick');
+const bubbles=W=>{const w=box.clientWidth,h=box.clientHeight-(w<520?62:40);if(!w||!J.length)return;const m=new Map;for(const r of J)if(pass(r,'co',W)){const o=m.get(r.c)||{c:r.c,n:0,k:{}};o.n++;o.k[r.k]=(o.k[r.k]||0)+1;m.set(r.c,o)}
+ const L=[...m.values()].sort((a,b)=>b.n-a.n).slice(0,w<520?11:24),old=new Map(nodes.map(d=>[d.c,d]));
+ const cap=Math.min(w,h)*.2,lo=w<520?36:38,sc=(w*h*.46/Math.PI/d3.sum(L,d=>d.n**.8)||1);
+ nodes=L.map((d,i)=>{const o=old.get(d.c),a=i*2.4;return Object.assign(o||{x:w/2+Math.cos(a)*w*.3*(i/L.length+.1),y:h/2+Math.sin(a)*h*.3*(i/L.length+.1)},d,{r:Math.max(lo,Math.min(cap,Math.sqrt(sc*d.n**.8))),top:Object.entries(d.k).sort((a,b)=>b[1]-a[1])[0][0]})});
+ const g=svg.selectAll('g.co').data(nodes,d=>d.c).join(e=>{const g=e.append('g').attr('class','co').attr('tabindex',0).attr('role','button');g.append('circle');g.append('g').attr('class','ring');g.append('text').attr('class','a');g.append('text').attr('class','b');g.append('title');return g},u=>u,x=>x.remove());
+ g.classed('off',d=>F.co&&F.co!=d.c).attr('aria-pressed',d=>F.co==d.c).attr('aria-label',d=>`${d.c} ${d.n} openings`);
+ g.style('--c',d=>`var(--${d.top})`).select('circle').attr('r',d=>d.r);g.select('title').text(d=>`${d.c} ${d.n} openings`);
+  g.each(function(d){const s=d3.select(this),W=d.c.split(' '),th=d.r>60?5:4,wide=(d.r-th)*1.7;
+   const pie=d3.pie().sort((a,b)=>b[1]-a[1]).value(x=>x[1])(Object.entries(d.k)),arc=d3.arc().innerRadius(d.r-th).outerRadius(d.r).cornerRadius(th/2).padAngle(pie.length>1?3/d.r:0);
+   s.select('.ring').selectAll('path').data(pie).join('path').attr('d',arc).style('fill',p=>`var(--${p.data[0]})`);
+  let L=[d.c];if(W.length>1&&d.c.length>9){let best=1e9;for(let i=1;i<W.length;i++){const p=[W.slice(0,i).join(' '),W.slice(i).join(' ')],m=Math.max(p[0].length,p[1].length);if(m<best){best=m;L=p}}}
+   const A=s.select('.a'),fit=L=>{A.style('font-size','16px').selectAll('tspan').data(L).join('tspan').text(x=>x);return 16*Math.min(d.r<45?.88:1,wide/(d3.max(A.selectAll('tspan').nodes(),x=>x.getComputedTextLength())||1))};
+  let fs=fit(L);if(fs<9.6&&L.length>1)fs=fit(L=[W[0]]);if(fs<9.6)fs=fit(L=[W[0].slice(0,8)+'…']);
+   const ns=Math.max(15,Math.min(40,d.r*.46)),H=ns*.78+5+L.length*fs*1.12;
+   s.select('.b').text(d.n).style('font-size',ns+'px').attr('y',-H/2+ns*.74);
+   s.select('.a').style('font-size',fs+'px').selectAll('tspan').data(L).join('tspan').attr('x',0).attr('y',(_,i)=>-H/2+ns*.78+5+fs*.86+i*fs*1.12).text(x=>x)});
+ const place=()=>{for(const d of nodes){d.x=Math.max(d.r+6,Math.min(w-d.r-6,d.x));d.y=Math.max(d.r+6,Math.min(h-d.r-6,d.y))}svg.selectAll('g.co').attr('transform',d=>`translate(${d.x},${d.y})`)};
+ sim?.stop();sim=d3.forceSimulation(nodes).force('x',d3.forceX(w/2).strength(Math.min(.09,.05*h/w))).force('y',d3.forceY(h/2).strength(.08)).force('c',d3.forceCollide(d=>d.r+6).strength(.9).iterations(4)).on('tick',place).stop();
+ if(!old.size||calm||document.hidden){for(let i=0;i<260;i++){sim.tick();for(const d of nodes){d.x=Math.max(d.r+6,Math.min(w-d.r-6,d.x));d.y=Math.max(d.r+6,Math.min(h-d.r-6,d.y))}}place()}else sim.alpha(.7).restart();
+ $('clr').hidden=!F.co;$('clr').textContent=F.co+' ×'};
+svg.on('click keydown',e=>{if(e.type=='keydown'&&e.key!='Enter'&&e.key!=' ')return;const g=e.target.closest('g.co');if(!g)return;e.preventDefault();const c=d3.select(g).datum().c;F.co=F.co==c?'':c;$('co').value=F.co;N=40;draw()});
+const list=()=>{$('out').innerHTML=cur.slice(0,N).map(row).join('');$('more').hidden=cur.length<=N;$('more').textContent=`Show ${Math.min(40,cur.length-N)} more (${(cur.length-N).toLocaleString()} left)`};
+const draw=()=>{$('ns').textContent=star.length;for(const v of['jobs','univ','saved'])$(v).hidden=view!=v;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==view));
+ if(view=='saved')return board();if(view=='univ')return univ();if(!J.length)return;
+ const W=words();chips('cats',K,'k',W);chips('types',Y,'y',W);chips('regs',RN,'g',W);cur=J.filter(r=>pass(r,'',W));if(F.so=='c')cur.sort((a,b)=>a.c.localeCompare(b.c));
+ count(cur.length);$('what').textContent=cur.length?(z=>`${cur.length==1?'opening':'openings'} at ${z} ${z==1?'company':'companies'}`)(new Set(cur.map(r=>r.c)).size):'openings. Try more interests or a shorter search.';
+ for(const i of['nw','vx','sr'])$(i).setAttribute('aria-pressed',F[i]);list();bubbles(W);save('jobf',F)};
+// 상세
+const find=u=>J.find(r=>r.u==u)||star.find(r=>r.u==u);
+const open=u=>{const r=find(u);if(!r)return;last=u;const s=star.find(x=>x.u==u),gone=J.length&&!J.some(x=>x.u==u);
+ const sims=J.filter(x=>x.c==r.c&&x.k==r.k&&x.u!=u&&x.y==r.y&&!x.s).slice(0,4);
+ $('dlg').style.cssText=col(r.k);$('dlg').innerHTML=`<div class="dh"><button data-x>Close</button><div>${E(r.c)}</div><h2 id="dt">${E(r.t)}</h2></div><div class="db"><span class="tag">${Y[r.y]}</span><span class="tag">${K[r.k]}</span>${fresh(r)?'<span class="tag">New</span>':''}${VT[r.v]?`<span class="tag ${r.v=='yes'?'':'no'}">${VT[r.v]}</span>`:''}${gone?'<span class="tag no">No longer listed</span>':''}
+<p style="margin:10px 0 0">${E(r.l)}</p><div class="mut">${r.d?E(r.d)+' posted or updated':'No date given'}</div>
+<a class="go" href="${E(r.u)}" target="_blank" rel="noopener">Apply on the company site</a><button class="sv" data-s>${s?'Remove from saved':'Save'}</button>
+${s?`<div class="stg">${SG.map((g,i)=>`<button data-g="${i}" aria-pressed="${(s.g||0)==i}">${g}</button>`).join('')}</div>`:''}
+<div class="box"><b>Visa</b><br>${r.w?E(r.w):r.v=='none'?'No visa wording was found in the posting. Ask the recruiter.':'The full text of this posting was not checked. See the original for visa terms.'}</div>
+${r.g&&r.c=='Meta'?'<div class="box">Found through web search. Check the original for location and whether it is still open.</div>':''}
+${sims.length?`<div class="sim"><h3 style="margin-top:26px">Similar jobs at ${E(r.c)}</h3>${sims.map(x=>`<button data-o="${E(x.u)}">${E(x.t)}</button>`).join('')}</div>`:''}</div>`;
+ if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+const flip=u=>{const r=find(u);star=isS(u)?star.filter(s=>s.u!=u):[...star,{...r,g:0}];save('jobs-star',star);$('ns').textContent=star.length;const b=[...document.querySelectorAll('.job')].find(x=>x.dataset.u==u)?.querySelector('.star');b?.setAttribute('aria-pressed',isS(u));if(view=='saved')board()};
+$('dlg').onclick=e=>{const b=e.target.closest('button');if(e.target==$('dlg')||b?.hasAttribute('data-x'))return $('dlg').close();if(!b)return;if(b.dataset.o)open(b.dataset.o);else if(b.hasAttribute('data-s')){flip(last);find(last)?open(last):$('dlg').close()}else if(b.dataset.g){star=star.map(s=>s.u==last?{...s,g:+b.dataset.g}:s);save('jobs-star',star);open(last);if(view=='saved')board()}};
+$('out').onclick=e=>{const j=e.target.closest('.job');if(j)e.target.closest('.star')?flip(j.dataset.u):open(j.dataset.u)};
+const board=()=>{$('copy').hidden=!star.length;$('sv').textContent=star.length?'Click a card to change its stage. Saved only in this browser.':'Star a job to collect it here and track its stage. Saved only in this browser.';
+ $('board').innerHTML=SG.map((g,i)=>{const a=star.filter(s=>(s.g||0)==i);return `<div class="col"><h3>${g}<span class="mut">${a.length}</span></h3>${a.map(r=>`<button class="kc" style="${col(r.k)}" data-u="${E(r.u)}"><b>${E(r.c)}</b>${E(r.t)}</button>`).join('')}</div>`}).join('')};
+$('board').onclick=e=>{const b=e.target.closest('.kc');if(b)open(b.dataset.u)};
+$('copy').onclick=()=>navigator.clipboard.writeText(star.map(r=>[SG[r.g||0],r.c,r.t,r.l,r.u].join('\t')).join('\n')).then(()=>$('copy').textContent='Copied',()=>$('copy').textContent='Could not copy');
+// 대학
+const WH={all:'Everyone',b:'Bachelor’s',m:'Master’s',p:'PhD'},T=new Date,today=new Date(T.getFullYear(),T.getMonth(),T.getDate());
+const P=[
+['b','A',[2027,1,15],'January 15','Taiwan International Internship Program, Academia Sinica','Students, see the portal for eligibility','The portal is open from December 28 to January 15 (Taiwan time) and closes completely after that.','https://tigpsip.apps.sinica.edu.tw/',''],
+['u','A',[2027,2,15],'February 15','HKUST Summer UG Research Program','Bachelor’s students at universities outside Hong Kong and mainland China','You need at least two years of study by the start. Online applications open in early January. Exchange partners nominate students by February 5.','https://summercampus.hkust.edu.hk/node/41',''],
+['mE','K','','Expected Jan to Feb','KAI-X Summer Research Internship, KAIST','Bachelor’s (years 3 and 4) and master’s students at universities outside Korea','Seven weeks in basic sciences with a stipend. The 2026 call ran from January 19 to February 15. No 2027 call was found as of December 31.','https://kai-x.kaist.ac.kr/experience-internship','Students at Korean universities are not eligible.'],
+['mE','K','','Expected Dec to Feb','POSTECH Summer Program 2027','Bachelor’s and master’s students at universities outside Korea','Airfare is reimbursed up to 2,500,000 won after you complete the program. Check the page for the 2027 deadline.','https://ir.postech.ac.kr/ir/in/summer-program.do','Students at Korean universities are not eligible.'],
+['b','A',[2027,4,15],'April 15, not confirmed','OIST Research Internship, Okinawa','Bachelor’s and master’s students','For stays from October 2027 to March 2028. The date comes from other websites, so confirm it on the official page.','https://www.oist.jp/admissions/research-internship/apply-research-internship',''],
+['u','A',[2026,12,25],'December 25','UTRIP, University of Tokyo','Bachelor’s students in science','Six-week summer research program. The last window opened on November 12, so plan for next November.','https://www.s.u-tokyo.ac.jp/en/utrip/apply-now',''],
+['mp','A','','Expected spring and autumn','NII International Internship, Tokyo','Research master’s and PhD students at NII partner universities','60 to 165 days in informatics with a daily allowance. Your university nominates you, so ask its international office about its own earlier deadline.','https://www.nii.ac.jp/en/about/international/mouresearch/',''],
+['mE','E',[2027,1,21],'January 21','CERN Summer Student Programme','Bachelor’s and master’s students, all nationalities','Paid summer at CERN in Geneva, from June 14. You need at least six semesters of study by the summer, and PhD candidates are not eligible.','https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/',''],
+['b','E',[2027,1,21],'January 21','CERN openlab Summer Student Programme','Bachelor’s and master’s students in computing','Nine weeks from June 21 or 28 on computing projects, with 94 CHF a day plus a travel allowance.','https://openlab.cern/cern-openlab-summer-student-programme',''],
+['g','U','','Expected Jan to Feb','CMU AI training program for Korean graduate students','Master’s and PhD students at Korean universities','Funded by the Korean government. The 2026 call was posted on January 22 and closed on February 22. About six months, around 25 places, with tuition, living costs and airfare covered. No 2027 call was found as of December 30.','https://cse.snu.ac.kr/ko/community/notice/24658',''],
+['u','U',[2027,1,20],'January 20','CMU Robotics Institute Summer Scholars','Bachelor’s students at US universities','Runs June 1 to August 6.','https://riss.ri.cmu.edu/apply/','Students at universities outside the US are not eligible through the general track.'],
+['u','U',[2027,2,22],'February 22','Caltech SURF','Bachelor’s students, including from outside the US','You contact a Caltech professor first and write a research proposal together. The mentor pays the award for visiting students, so finding a mentor is the key step.','https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information',''],
+['b','E',[2027,11,28],'November 28, 2027','Summer@EPFL','Bachelor’s and master’s students in computer science','Next deadline is for summer 2028. Applications for summer 2027 are closed.','https://summer.epfl.ch/apply',''],
+['b','E',[2026,12,16],'December 16','ETH Zurich Student Summer Research Fellowship','Bachelor’s and master’s students in computer science','Runs July 2 to August 27, 2027. The last window opened on November 1, so plan for next November.','https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html',''],
+['b','E',[2026,11,16],'November 16','CaCTüS internship, Max Planck Institutes in Tübingen','Bachelor’s and master’s students in AI and cognition','Paid three-month internship from July 1. The last window opened on October 21.','https://projects.tuebingen.mpg.de/',''],
+['u','U',[2026,12,15],'December 15','Purdue SURF','Bachelor’s students, including from outside the US','Ten paid weeks. Applications open in early November.','https://engineering.purdue.edu/Engr/Research/EURO/students/about-SURF/prospectiveSURFApplicants','The 2027 deadline for students who need a J-1 visa has passed.'],
+['u','U','','Deadline not confirmed','Indiana University IU-ISURP','International bachelor’s students in STEM','Eight weeks, July 4 to August 27, 2027. Ask the university about the deadline and cost.','https://graduate.indiana.edu/funding-professional-dev/undergrad-research/iu-isurp-program.html',''],
+['g','U','','Any time','UC Berkeley Visiting Student Researcher','Graduate students','30 days to one year. A professor or department must accept you first, and you must show English proficiency. The service fee is $1,000.','https://vspa.berkeley.edu/visiting-student-researcher',''],
+['g','U','','Any time','Stanford Visiting Student Researcher','Graduate students','Needs a faculty sponsor. The link is the East Asian Studies page; fees and steps differ by department.','https://ceas.stanford.edu/opportunities/becoming-visiting-student-researcher',''],
+['p','E','','Any time','EPFL visiting doctoral students','PhD students','The host professor sends an invitation letter once terms are agreed, then you complete the application form.','https://www.epfl.ch/education/phd/visiting-doctoral-students-application/','']];
+const AU={mp:'mp',u:'b',b:'bm',mE:'bm',g:'mp',p:'p'},fit=x=>(who=='all'||AU[x].includes(who));
+const univ=()=>{$('who').innerHTML=Object.entries(WH).map(([a,b])=>`<button class="chip" data-w="${a}" aria-pressed="${who==a}">${b}</button>`).join('');
+ const has=(a,m)=>a.includes(m),MM=[...Array(12)].map((_,i)=>(i+8)%12+1);
+ $('year').innerHTML=`<div class="m"><span>Month</span><div class="mo">${MM.map(m=>`<i class="${m==T.getMonth()+1?'now':''}">${"JFMAMJJASOND"[m-1]}</i>`).join('')}</div></div>`+[['u','US summer programs',[11,12,1,2],'research'],['b','European summer programs',[10,11,12,1],'ml'],['b','East Asian summer programs',[11,12,1,2],'robot'],['g','CMU for Korean students',[1,2],'quant'],['g','Direct contact',MM,'data']].filter(x=>fit(x[0])).map(([,t,a,c])=>`<div class="m" style="${col(c)}"><span>${t}</span><div class="mo">${MM.map((m,i)=>`<i class="${has(a,m)?'on':''} ${has(a,m)&&(i==0||!has(a,MM[i-1]))?'s':''} ${has(a,m)&&(i==11||!has(a,MM[i+1]))?'e':''}"></i>`).join('')}</div></div>`).join('');
+ $('progs').innerHTML=P.filter(x=>fit(x[0])).map(x=>[x[2]?Math.round((new Date(x[2][0],x[2][1]-1,x[2][2])-today)/864e5):null,x]).sort((a,b)=>{const o=n=>n==null?1e4:n<0?2e4:n;return o(a[0])-o(b[0])}).map(([n,[,rg,,l,t,w,x,u,z]])=>`<article class="pg"><strong class="${n!=null&&n<0?'mut':''}">${n==null?l:n<0?'Closed':n?n+' days':'Today'}${n!=null?`<small>${l}</small>`:''}</strong><div><h3><a href="${u}" target="_blank" rel="noopener">${t}</a></h3><div class="mut">${RN[rg]} · ${w}</div><p>${x}</p>${z?`<p class="warn">${z}</p>`:''}</div></article>`).join('')};
+$('who').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;save('jobs-who',who);univ()}};
+// 조작
+const sync=()=>{for(const i of['co','st','so','q'])$(i).value=F[i]},go=()=>{const h=location.hash.slice(1);view=['jobs','univ','saved'].includes(h)?h:'jobs';draw()};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;scrollTo(0,0)}};addEventListener('hashchange',go);
+document.querySelector('.hero').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const {f,a}=b.dataset;F[f]=F[f].includes(a)?F[f].filter(x=>x!=a):[...F[f],a];N=40;draw();$('c-'+a).focus({preventScroll:true})});
+let tm;for(const i of['co','st','so','q'])$(i).addEventListener('input',()=>{F[i]=$(i).value;N=40;clearTimeout(tm);tm=setTimeout(draw,i=='q'?140:0)});
+for(const i of['sr','nw','vx'])$(i).onclick=()=>{F[i]=!F[i];N=40;draw()};
+$('clr').onclick=()=>{F.co='';sync();draw()};$('reset').onclick=()=>{F=structuredClone(F0);sync();draw()};$('more').onclick=()=>{N+=40;list()};
+let bw=0;const ro=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-bw)>8){bw=box.clientWidth;nodes=[];svg.selectAll('g').remove();if(view=='jobs')bubbles(words())}});ro.observe(box);
+const G=f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()});
+Promise.all([G('jobs.json'),G('meta.json')]).then(([d,m])=>{J=d;D=m.date;const[y,o,a]=D.split('-').map(Number);$('upd').textContent=`${d.length.toLocaleString()} openings at ${new Set(d.map(r=>r.c)).size} companies as of ${new Date(y,o-1,a).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}. Some may have closed since.`;
+const S=Object.entries(m.stale||{});$('miss').innerHTML='Meta jobs are a partial list found through web search. See all on the <a href="https://www.metacareers.com/jobsearch/?q=research%20intern" target="_blank" rel="noopener">Meta careers site</a>. Not collected here, so check them directly: <a href="https://www.samsungcareers.com/hr/" target="_blank" rel="noopener">Samsung Careers (Korea)</a>, <a href="https://talent.hyundai.com/apply/applyList.hc" target="_blank" rel="noopener">Hyundai</a> and <a href="https://career.kia.com/apply/applyList.kc" target="_blank" rel="noopener">Kia</a>. '+E((m.missing?.length?`Not readable yet because of access limits: ${m.missing.join(', ')}. `:'')+(S.length?`Showing an earlier or partial list: ${S.map(([c,t])=>`${c}(${t})`).join(', ')}.`:''));
+$('co').innerHTML+=[...new Set(d.map(r=>r.c))].sort((a,b)=>a.localeCompare(b)).map(c=>`<option>${E(c)}</option>`).join('');sync();go()}).catch(e=>{console.error(e);$('upd').textContent='Could not load the job file. Please refresh.'});
+go();
+}
+</script>
+</body>
+</html>
