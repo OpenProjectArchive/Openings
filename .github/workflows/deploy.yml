@@ -1,6 +1,8 @@
-name: Deploy to GitHub Pages
+name: Update and deploy
 
 on:
+  schedule:
+    - cron: '17 23 * * *' # 08:17 in Seoul
   push:
     branches: [main]
     paths: ['site/**', '.github/workflows/deploy.yml']
@@ -8,31 +10,54 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v7
+      - name: Load previous data
+        run: bash data.sh load
+      - name: Collect openings
+        run: python3 update.py
+      - name: Save data
+        run: bash data.sh save
+
   deploy:
+    needs: collect
+    if: ${{ !cancelled() && (needs.collect.result == 'success' || needs.collect.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Load latest data
+        run: bash data.sh load
       - name: Check site files
         run: |
           test -s site/index.html
           python3 - <<'PY'
           import json
           jobs = json.load(open('site/jobs.json', encoding='utf8'))
-          json.load(open('site/meta.json', encoding='utf8'))
+          meta = json.load(open('site/meta.json', encoding='utf8'))
           assert len(jobs) > 1000, f'only {len(jobs)} openings'
-          print(len(jobs), 'openings')
+          print(len(jobs), 'openings,', meta['date'])
           PY
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
