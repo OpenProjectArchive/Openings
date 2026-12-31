@@ -45,6 +45,7 @@ dialog[open]{animation:in .28s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{trans
 .stg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}.stg button{padding:6px 2px;font-size:14px;font-weight:600}.stg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sim button{display:block;width:100%;text-align:left;margin-top:8px;font-size:15px;font-weight:600}.box{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px;margin-top:14px}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 60px}.col{background:var(--soft);border-radius:20px;padding:16px 12px;min-height:220px}.col h3{padding:0 6px 10px;display:flex;justify-content:space-between}
+.acct{display:flex;flex-wrap:wrap;gap:8px}#acct{font-weight:700}#ss{margin:10px 0 0}.kc em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--red);margin-top:4px}
 .kc{display:block;width:100%;text-align:left;margin-top:8px;border-left:6px solid var(--c);font-size:15px;line-height:1.4}.kc b{display:block;font-size:13px;color:var(--mut)}
 #univ,#saved{padding-block:14px 60px}.who{margin:18px 0 26px}
 .year{background:var(--soft);border-radius:28px;padding:24px clamp(14px,3vw,32px);margin-bottom:34px}.m{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:8px 0;font-weight:600;font-size:15px}
@@ -80,9 +81,11 @@ dialog[open]{animation:in .28s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{trans
 <div class="chips who" id="who"></div><div class="year" id="year"></div><div id="progs"></div>
 <div class="tip"><h2>Email professors 6 to 9 months ahead</h2><div><p>One Stanford center says it can take up to six months from first contact to visa. For a summer visit, winter is the time to write.</p><p style="margin-top:12px">Keep it short: a specific topic linked to the lab’s papers, your results so far, your dates, and how you will be funded. Having your own funding improves your chances.</p></div></div>
 </section>
-<section id="saved" class="w" hidden><h2>My applications</h2><p id="sv" class="mut"></p><button id="copy">Copy list</button><div class="board" id="board"></div></section>
+<section id="saved" class="w" hidden><h2>My applications</h2><p id="sv" class="mut"></p><div class="acct"><button id="acct" hidden></button><button id="copy">Copy list</button></div><p id="ss" class="mut" role="status"></p><div class="board" id="board"></div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="config.js"></script>
+<script src="sync.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 {
@@ -96,7 +99,7 @@ const inR=(r,x)=>{const a=r.a||'U';return a.includes(x)};
 const F0={k:['research','ml'],g:[],y:[],co:'',st:'',so:'d',sr:false,nw:false,vx:true,q:''};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let F={...F0,...load('jobf',{})},star=load('jobs-star',[]),who=(w=>['all','b','m','p'].includes(w)?w:'all')(load('jobs-who','all')),J=[],D='',N=40,view='jobs',cur=[],shown=0,nodes=[],sim,last;
+let F={...F0,...load('jobf',{})},star=load('jobs-star',[]),del=load('jobs-del',{}),M={},auth='off',me='',S0,who=(w=>['all','b','m','p'].includes(w)?w:'all')(load('jobs-who','all')),J=[],D='',N=40,view='jobs',cur=[],shown=0,nodes=[],sim,last;
 const isS=u=>star.some(s=>s.u==u),fresh=r=>{const x=r.f>r.d?r.f:r.d;return !!x&&!!D&&(Date.parse(D)-Date.parse(x))/864e5<7};
 const pass=(r,skip,W)=>(skip=='k'||!F.k.length||F.k.includes(r.k))&&(skip=='y'||!F.y.length||F.y.includes(r.y))&&(skip=='co'||!F.co||r.c==F.co)&&(skip=='g'||!F.g.length||F.g.some(x=>inR(r,x)))&&(!F.st||(RG[F.st].test(r.l)&&(F.st=='R'||inR(r,EUC.includes(F.st)?'E':F.st=='KR'?'K':EAC.includes(F.st)?'A':'U'))))&&(F.sr||!r.s)&&(!F.nw||fresh(r))&&(!F.vx||(r.v!='no'&&r.v!='us'))&&W.every(w=>(r.c+' '+r.t+' '+r.l).toLowerCase().includes(w));
 const words=()=>F.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -138,7 +141,7 @@ const draw=()=>{$('ns').textContent=star.length;for(const v of['jobs','univ','sa
  for(const i of['nw','vx','sr'])$(i).setAttribute('aria-pressed',F[i]);list();bubbles(W);save('jobf',F)};
 // 상세
 const find=u=>J.find(r=>r.u==u)||star.find(r=>r.u==u);
-const open=u=>{const r=find(u);if(!r)return;last=u;const s=star.find(x=>x.u==u),gone=J.length&&!J.some(x=>x.u==u);
+const open=u=>{const r=find(u);if(!r)return;last=u;const s=star.find(x=>x.u==u),gone=isGone(r);
  const sims=J.filter(x=>x.c==r.c&&x.k==r.k&&x.u!=u&&x.y==r.y&&!x.s).slice(0,4);
  $('dlg').style.cssText=col(r.k);$('dlg').innerHTML=`<div class="dh"><button data-x>Close</button><div>${E(r.c)}</div><h2 id="dt">${E(r.t)}</h2></div><div class="db"><span class="tag">${Y[r.y]}</span><span class="tag">${K[r.k]}</span>${fresh(r)?'<span class="tag">New</span>':''}${VT[r.v]?`<span class="tag ${r.v=='yes'?'':'no'}">${VT[r.v]}</span>`:''}${gone?'<span class="tag no">No longer listed</span>':''}
 <p style="margin:10px 0 0">${E(r.l)}</p><div class="mut">${r.d?E(r.d)+' posted or updated':'No date given'}</div>
@@ -148,11 +151,14 @@ ${s?`<div class="stg">${SG.map((g,i)=>`<button data-g="${i}" aria-pressed="${(s.
 ${r.g&&r.c=='Meta'?'<div class="box">Found through web search. Check the original for location and whether it is still open.</div>':''}
 ${sims.length?`<div class="sim"><h3 style="margin-top:26px">Similar jobs at ${E(r.c)}</h3>${sims.map(x=>`<button data-o="${E(x.u)}">${E(x.t)}</button>`).join('')}</div>`:''}</div>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
-const flip=u=>{const r=find(u);star=isS(u)?star.filter(s=>s.u!=u):[...star,{...r,g:0}];save('jobs-star',star);$('ns').textContent=star.length;const b=[...document.querySelectorAll('.job')].find(x=>x.dataset.u==u)?.querySelector('.star');b?.setAttribute('aria-pressed',isS(u));if(view=='saved')board()};
-$('dlg').onclick=e=>{const b=e.target.closest('button');if(e.target==$('dlg')||b?.hasAttribute('data-x'))return $('dlg').close();if(!b)return;if(b.dataset.o)open(b.dataset.o);else if(b.hasAttribute('data-s')){flip(last);find(last)?open(last):$('dlg').close()}else if(b.dataset.g){star=star.map(s=>s.u==last?{...s,g:+b.dataset.g}:s);save('jobs-star',star);open(last);if(view=='saved')board()}};
+const keep=()=>{save('jobs-star',star);save('jobs-del',del);S0?.changed()},isGone=r=>J.length>0&&!J.some(x=>x.u==r.u)&&!M.missing?.includes(r.c);
+const flip=u=>{const r=find(u);if(isS(u)){star=star.filter(s=>s.u!=u);if(auth!='off')del[u]=Date.now()}else{star=[...star,{...r,g:0,m:Date.now()}];delete del[u]}keep();$('ns').textContent=star.length;const b=[...document.querySelectorAll('.job')].find(x=>x.dataset.u==u)?.querySelector('.star');b?.setAttribute('aria-pressed',isS(u));if(view=='saved')board()};
+$('dlg').onclick=e=>{const b=e.target.closest('button');if(e.target==$('dlg')||b?.hasAttribute('data-x'))return $('dlg').close();if(!b)return;if(b.dataset.o)open(b.dataset.o);else if(b.hasAttribute('data-s')){flip(last);find(last)?open(last):$('dlg').close()}else if(b.dataset.g){star=star.map(s=>s.u==last?{...s,g:+b.dataset.g,m:Date.now()}:s);keep();open(last);if(view=='saved')board()}};
 $('out').onclick=e=>{const j=e.target.closest('.job');if(j)e.target.closest('.star')?flip(j.dataset.u):open(j.dataset.u)};
-const board=()=>{$('copy').hidden=!star.length;$('sv').textContent=star.length?'Click a card to change its stage. Saved only in this browser.':'Star a job to collect it here and track its stage. Saved only in this browser.';
- $('board').innerHTML=SG.map((g,i)=>{const a=star.filter(s=>(s.g||0)==i);return `<div class="col"><h3>${g}<span class="mut">${a.length}</span></h3>${a.map(r=>`<button class="kc" style="${col(r.k)}" data-u="${E(r.u)}"><b>${E(r.c)}</b>${E(r.t)}</button>`).join('')}</div>`}).join('')};
+const board=()=>{$('copy').hidden=!star.length;$('sv').textContent=star.length?'Click a card to change its stage.':'Star a job to collect it here and track its stage.';
+ const on=['ok','busy','error'].includes(auth)&&me;$('acct').hidden=auth=='off'||(auth=='error'&&!me);$('acct').textContent=on?'Sign out':'Sign in with GitHub';
+ $('ss').textContent={off:'Saved only in this browser.',out:'Saved only in this browser. Sign in to keep it in your account and see it on other devices.',busy:`Saving to your account (${me})`,ok:`Saved to your account (${me}).`,error:me?`Could not reach your account (${me}). Changes are kept in this browser and will be saved when the connection returns.`:'Sign-in is not available right now. Changes are kept in this browser.'}[auth];
+ $('board').innerHTML=SG.map((g,i)=>{const a=star.filter(s=>(s.g||0)==i);return `<div class="col"><h3>${g}<span class="mut">${a.length}</span></h3>${a.map(r=>`<button class="kc" style="${col(r.k)}" data-u="${E(r.u)}"><b>${E(r.c)}</b>${E(r.t)}${isGone(r)?'<em>No longer listed</em>':''}</button>`).join('')}</div>`}).join('')};
 $('board').onclick=e=>{const b=e.target.closest('.kc');if(b)open(b.dataset.u)};
 $('copy').onclick=()=>navigator.clipboard.writeText(star.map(r=>[SG[r.g||0],r.c,r.t,r.l,r.u].join('\t')).join('\n')).then(()=>$('copy').textContent='Copied',()=>$('copy').textContent='Could not copy');
 // 대학
@@ -193,10 +199,14 @@ for(const i of['sr','nw','vx'])$(i).onclick=()=>{F[i]=!F[i];N=40;draw()};
 $('clr').onclick=()=>{F.co='';sync();draw()};$('reset').onclick=()=>{F=structuredClone(F0);sync();draw()};$('more').onclick=()=>{N+=40;list()};
 let bw=0;const ro=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-bw)>8){bw=box.clientWidth;nodes=[];svg.selectAll('g').remove();if(view=='jobs')bubbles(words())}});ro.observe(box);
 const G=f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()});
-Promise.all([G('jobs.json'),G('meta.json')]).then(([d,m])=>{J=d;D=m.date;const[y,o,a]=D.split('-').map(Number);$('upd').textContent=`${d.length.toLocaleString()} openings at ${new Set(d.map(r=>r.c)).size} companies as of ${new Date(y,o-1,a).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}. Some may have closed since.`;
+Promise.all([G('jobs.json'),G('meta.json')]).then(([d,m])=>{J=d;M=m;D=m.date;const[y,o,a]=D.split('-').map(Number);$('upd').textContent=`${d.length.toLocaleString()} openings at ${new Set(d.map(r=>r.c)).size} companies as of ${new Date(y,o-1,a).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}. ${m.opened!=null?`${m.opened.toLocaleString()} opened and ${m.closed.toLocaleString()} closed since the previous check.`:'Some may have closed since.'}`;
 const S=Object.entries(m.stale||{});$('miss').innerHTML='Meta jobs are a partial list found through web search. See all on the <a href="https://www.metacareers.com/jobsearch/?q=research%20intern" target="_blank" rel="noopener">Meta careers site</a>. Not collected here, so check them directly: <a href="https://www.samsungcareers.com/hr/" target="_blank" rel="noopener">Samsung Careers (Korea)</a>, <a href="https://talent.hyundai.com/apply/applyList.hc" target="_blank" rel="noopener">Hyundai</a> and <a href="https://career.kia.com/apply/applyList.kc" target="_blank" rel="noopener">Kia</a>. '+E((m.missing?.length?`Not readable yet because of access limits: ${m.missing.join(', ')}. `:'')+(S.length?`Showing an earlier or partial list: ${S.map(([c,t])=>`${c}(${t})`).join(', ')}.`:''));
 $('co').innerHTML+=[...new Set(d.map(r=>r.c))].sort((a,b)=>a.localeCompare(b)).map(c=>`<option>${E(c)}</option>`).join('');sync();go()}).catch(e=>{console.error(e);$('upd').textContent='Could not load the job file. Please refresh.'});
 go();
+// 계정
+const okJob=r=>/^https:\/\//.test(r.u)&&K[r.k]&&Y[r.y]&&r.c&&r.t;
+$('acct').onclick=async()=>{if(!me)return S0?.signIn();$('acct').disabled=true;await S0.signOut();$('acct').disabled=false};
+window.Sync?.start(window.OPENINGS,{get:()=>({star,del,owner:load('jobs-owner','')}),set:x=>{star=x.star.filter(okJob);del=x.del;save('jobs-star',star);save('jobs-del',del);save('jobs-owner',x.owner);$('ns').textContent=star.length;if(view=='saved')board();else if(view=='jobs'&&J.length)list()},status:(s,n='')=>{auth=s;me=n;if(view=='saved')board()}}).then(a=>S0=a);
 }
 </script>
 </body>
